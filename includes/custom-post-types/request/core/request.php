@@ -1,0 +1,843 @@
+<?php
+
+namespace Arsol_Projects_For_Woo\Custom_Post_Types;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Request Instance Management Class
+ * 
+ * Responsible for creating and managing individual request instances
+ */
+class Arsol_PFW_Request {
+
+    /**
+     * Request ID
+     * 
+     * @var int
+     */
+    protected $request_id = 0;
+
+    /**
+     * Request post object
+     * 
+     * @var WP_Post|null
+     */
+    protected $request = null;
+    
+    /**
+     * Request data
+     * 
+     * @var array
+     */
+    protected $data = array();
+
+    /**
+     * Changes to be saved
+     * 
+     * @var array
+     */
+    protected $changes = array();
+    
+    /**
+     * Data store instance
+     * 
+     * @var \Arsol_Projects_For_Woo\Data_Stores\Request_Data_Store
+     */
+    protected $data_store;
+    
+    /**
+     * Setup initialization flag
+     * 
+     * @var bool
+     */
+    private static $setup_initialized = false;
+
+    /**
+     * Constructor
+     * 
+     * @param int|WP_Post $request Request ID or post object
+     */
+    public function __construct($request = null) {
+        // Initialize setup components if not already done
+        if (!self::$setup_initialized) {
+            $this->initialize_setup();
+            self::$setup_initialized = true;
+        }
+
+        if ($request) {
+            $this->load_request($request);
+        }
+    }
+
+    /**
+     * Initialize setup and admin components
+     */
+    private function initialize_setup() {
+        // All admin class instantiations are now handled in the main CPT setup file
+        // This prevents duplicate instantiations and centralizes management
+    }
+
+    /**
+     * Load request data
+     * 
+     * @param int|WP_Post $request Request ID or post object
+     * @return bool Success status
+     */
+    private function load_request($request) {
+        if (is_numeric($request)) {
+            $this->request_id = (int) $request;
+            $this->request = get_post($this->request_id);
+        } elseif ($request instanceof \WP_Post) {
+            $this->request = $request;
+            $this->request_id = $request->ID;
+        }
+
+        // Validate that this is actually a request
+        if (!$this->request || $this->request->post_type !== self::get_post_type()) {
+            return false;
+        }
+
+        // Load data from data store
+        $this->read();
+
+        return true;
+    }
+
+    /**
+     * Create a new request instance
+     * 
+     * @param array $args Request creation arguments
+     * @return Arsol_PFW_Request|false New request instance or false on failure
+     */
+    public static function create($args = array()) {
+        $defaults = array(
+            'post_type' => self::get_post_type(),
+            'post_status' => 'publish',
+            'meta_input' => array()
+        );
+
+        $args = wp_parse_args($args, $defaults);
+
+        $request_id = wp_insert_post($args);
+
+        if (is_wp_error($request_id) || !$request_id) {
+            return false;
+        }
+
+        return new self($request_id);
+    }
+
+    /**
+     * Get request ID
+     * 
+     * @return int|null
+     */
+    public function get_id() {
+        return $this->request_id;
+    }
+
+    /**
+     * Get request post object
+     * 
+     * @return WP_Post|null
+     */
+    public function get_post() {
+        return $this->request;
+    }
+
+    /**
+     * Get request title
+     * 
+     * @return string
+     */
+    public function get_title() {
+        return $this->request ? $this->request->post_title : '';
+    }
+
+    /**
+     * Get request content
+     * 
+     * @return string
+     */
+    public function get_content() {
+        return $this->request ? $this->request->post_content : '';
+    }
+
+    /**
+     * Get request stage
+     * 
+     * @return string Current stage
+     */
+    public function get_stage() {
+        return \Arsol_Projects_For_Woo\Core\Stage_Handler::get_stage($this->request_id, self::get_stage_taxonomy());
+    }
+
+    /**
+     * Set request stage
+     * 
+     * @param string $stage Stage slug
+     * @return bool Success status
+     */
+    public function set_stage($stage) {
+        return \Arsol_Projects_For_Woo\Core\Stage_Handler::set_stage($this->request_id, $stage, self::get_stage_taxonomy());
+    }
+
+    /**
+     * Update request stage with optional notes
+     *
+     * @param string $new_stage New stage slug
+     * @param string $note Optional note about the stage change
+     * @return bool Success status
+     */
+    public function update_stage($new_stage, $note = '') {
+        // For now, just set the stage. Notes functionality can be added later if needed
+        return $this->set_stage($new_stage);
+    }
+
+    /**
+     * Get request stage label
+     * 
+     * @return string Stage label
+     */
+    public function get_stage_label() {
+        $stage = $this->get_stage();
+        if (!$stage) {
+            return '';
+        }
+        
+        $term = get_term_by('slug', $stage, self::get_stage_taxonomy());
+        return $term ? $term->name : $stage;
+    }
+
+    /**
+     * Get available stages
+     * 
+     * @return array Available stages
+     */
+    public function get_available_stages() {
+        return \Arsol_Projects_For_Woo\Core\Stage_Handler::get_available_stages(self::get_stage_taxonomy());
+    }
+
+    /**
+     * Get request meta
+     * 
+     * @param string $key Meta key
+     * @param bool $single Whether to return a single value
+     * @return mixed Meta value
+     */
+    public function get_meta($key, $single = true) {
+        if (!$this->request_id) {
+            return '';
+        }
+        return get_post_meta($this->request_id, $key, $single);
+    }
+
+    /**
+     * Set request meta
+     * 
+     * @param string $key Meta key
+     * @param mixed $value Meta value
+     * @return bool Success status
+     */
+    public function set_meta($key, $value) {
+        if (!$this->request_id) {
+            return false;
+        }
+        return update_post_meta($this->request_id, $key, $value);
+    }
+
+    /**
+     * Get customer ID
+     * 
+     * @return int Customer ID
+     */
+    public function get_customer_id() {
+        return $this->get_meta('_arsol_pfw_request_customer_id');
+    }
+
+    /**
+     * Set customer ID
+     * 
+     * @param int $customer_id Customer ID
+     * @return bool Success status
+     */
+    public function set_customer_id($customer_id) {
+        return $this->set_meta('_arsol_pfw_request_customer_id', (int) $customer_id);
+    }
+
+    /**
+     * Get customer object
+     * 
+     * @return WP_User|null
+     */
+    public function get_customer() {
+        $customer_id = $this->get_customer_id();
+        return $customer_id ? get_user_by('id', $customer_id) : null;
+    }
+
+    /**
+     * Get post author ID
+     * 
+     * @return int|null
+     */
+    public function get_post_author_id() {
+        return $this->request ? $this->request->post_author : null;
+    }
+
+    /**
+     * Set post author ID
+     * 
+     * @param int $post_author_id Post author ID
+     * @return bool Success status
+     */
+    public function set_post_author_id($post_author_id) {
+        if (!$this->request_id) {
+            return false;
+        }
+        
+        $result = wp_update_post(array(
+            'ID' => $this->request_id,
+            'post_author' => (int) $post_author_id
+        ));
+        
+        if (!is_wp_error($result)) {
+            $this->request = get_post($this->request_id);
+            return true;
+        }
+        
+        return false;
+    }
+
+    /**
+     * Get post author object
+     * 
+     * @return WP_User|null
+     */
+    public function get_post_author() {
+        $author_id = $this->get_post_author_id();
+        return $author_id ? get_user_by('id', $author_id) : null;
+    }
+
+    /**
+     * Get creation method
+     * 
+     * @return string Creation method
+     */
+    public function get_created_via() {
+        return $this->get_meta('_arsol_pfw_request_created_via') ?: 'admin_creation';
+    }
+
+    /**
+     * Set creation method
+     * 
+     * @param string $method Creation method
+     * @return bool Success status
+     */
+    public function set_created_via($method) {
+        return $this->set_meta('_arsol_pfw_request_created_via', sanitize_text_field($method));
+    }
+
+    /**
+     * Update request data
+     * 
+     * @param array $data Data to update
+     * @return bool Success status
+     */
+    public function update($data) {
+        if (!$this->request_id) {
+            return false;
+        }
+
+        $post_data = array('ID' => $this->request_id);
+        
+        if (isset($data['title'])) {
+            $post_data['post_title'] = sanitize_text_field($data['title']);
+        }
+        
+        if (isset($data['content'])) {
+            $post_data['post_content'] = wp_kses_post($data['content']);
+        }
+
+        $result = wp_update_post($post_data);
+        
+        if (!is_wp_error($result)) {
+            $this->request = get_post($this->request_id);
+            return true;
+        }
+        
+        return false;
+    }
+
+    /**
+     * Delete request
+     * 
+     * @param bool $force_delete Force delete or move to trash
+     * @return bool Success status
+     */
+    public function delete($force_delete = false) {
+        if (!$this->request_id) {
+            return false;
+        }
+        
+        $result = wp_delete_post($this->request_id, $force_delete);
+        
+        if ($result) {
+            $this->request_id = 0;
+            $this->request = null;
+            return true;
+        }
+        
+        return false;
+    }
+
+    /**
+     * Check if request exists
+     * 
+     * @return bool
+     */
+    public function exists() {
+        return $this->request_id > 0 && $this->request !== null;
+    }
+
+    /**
+     * Get post type
+     * 
+     * @return string
+     */
+    public static function get_post_type() {
+        return 'arsol-pfw-request';
+    }
+
+    /**
+     * Get stage taxonomy
+     * 
+     * @return string
+     */
+    public static function get_stage_taxonomy() {
+        return 'arsol-pfw-request-stage';
+    }
+
+    /**
+     * Find requests
+     * 
+     * @param array $args Query arguments
+     * @return array Array of request objects
+     */
+    public static function find($args = array()) {
+        $defaults = array(
+            'post_type' => self::get_post_type(),
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'orderby' => 'date',
+            'order' => 'DESC'
+        );
+
+        $args = wp_parse_args($args, $defaults);
+        $query = new \WP_Query($args);
+        
+        $requests = array();
+        if ($query->have_posts()) {
+            while ($query->have_posts()) {
+                $query->the_post();
+                $requests[] = new self(get_post());
+            }
+        }
+        wp_reset_postdata();
+        
+        return $requests;
+    }
+
+    /**
+     * Get request name (alias for title)
+     * 
+     * @return string
+     */
+    public function get_name() {
+        return $this->get_title();
+    }
+
+    /**
+     * Set request title
+     * 
+     * @param string $title Title
+     * @return bool Success status
+     */
+    public function set_title($title) {
+        return $this->update(array('title' => $title));
+    }
+
+    /**
+     * Get request description
+     * 
+     * @return string Description
+     */
+    public function get_description() {
+        return $this->get_content();
+    }
+
+    /**
+     * Get request details (standardized name for post content)
+     * 
+     * @return string Request details
+     */
+    public function get_details() {
+        return $this->get_content();
+    }
+
+    /**
+     * Set request description
+     * 
+     * @param string $description Description
+     * @return bool Success status
+     */
+    public function set_description($description) {
+        return $this->update(array('content' => $description));
+    }
+
+    /**
+     * Get requested project budget
+     * 
+     * @return array Budget data
+     */
+    public function get_requested_project_budget() {
+        return $this->get_meta('_arsol_pfw_requested_project_budget') ?: array();
+    }
+
+    /**
+     * Set requested project budget
+     * 
+     * @param array $budget Budget data
+     * @return bool Success status
+     */
+    public function set_requested_project_budget($budget) {
+        return $this->set_meta('_arsol_pfw_requested_project_budget', $budget);
+    }
+
+    /**
+     * Get request due date
+     * 
+     * @return string Due date
+     */
+    public function get_requested_project_due_date() {
+        return $this->get_meta('_arsol_pfw_requested_project_due_date');
+    }
+
+    /**
+     * Set request due date
+     * 
+     * @param string $due_date Due date
+     * @return bool Success status
+     */
+    public function set_requested_project_due_date($due_date) {
+        return $this->set_meta('_arsol_pfw_requested_project_due_date', sanitize_text_field($due_date));
+    }
+
+    /**
+     * Get request start date
+     * 
+     * @return string Start date
+     */
+    public function get_requested_project_start_date() {
+        return $this->get_meta('_arsol_pfw_requested_project_start_date');
+    }
+
+    /**
+     * Set request start date
+     * 
+     * @param string $start_date Start date
+     * @return bool Success status
+     */
+    public function set_requested_project_start_date($start_date) {
+        return $this->set_meta('_arsol_pfw_requested_project_start_date', sanitize_text_field($start_date));
+    }
+
+    /**
+     * Get converted to proposal flag
+     * 
+     * @return bool Converted to proposal
+     */
+    public function get_converted_to_proposal() {
+        return (bool) $this->get_meta('_arsol_pfw_request_converted_to_proposal');
+    }
+
+    /**
+     * Set converted to proposal flag
+     * 
+     * @param bool $converted Converted to proposal
+     * @return bool Success status
+     */
+    public function set_converted_to_proposal($converted) {
+        return $this->set_meta('_arsol_pfw_request_converted_to_proposal', (bool) $converted);
+    }
+
+    /**
+     * Convert this request to a proposal
+     * 
+     * @return int|WP_Error Proposal ID on success, WP_Error on failure
+     */
+    public function convert_to_proposal() {
+        if (!$this->exists()) {
+            return new \WP_Error('invalid_request', __('Request does not exist.', 'arsol-pfw'));
+        }
+        
+        // Get the conversion handler
+        $conversion_handler = new \Arsol_Projects_For_Woo\Core\Conversion_Handler();
+        
+        // Convert request to proposal
+        return $conversion_handler->convert_request_to_proposal($this->request_id);
+    }
+
+    /**
+     * Get attachments
+     * 
+     * @return array Attachments
+     */
+    public function get_attachments() {
+        return $this->get_meta('_arsol_pfw_request_attachments');
+    }
+
+    /**
+     * Set attachments
+     * 
+     * @param array $attachments Attachments
+     * @return bool Success status
+     */
+    public function set_attachments($attachments) {
+        return $this->set_meta('_arsol_pfw_request_attachments', $attachments);
+    }
+
+    /**
+     * Get customer notice
+     * 
+     * @return string Customer notice
+     */
+    public function get_customer_notice() {
+        return $this->get_meta('_arsol_pfw_request_customer_notice');
+    }
+
+    /**
+     * Set customer notice
+     * 
+     * @param string $customer_notice Customer notice
+     * @return bool Success status
+     */
+    public function set_customer_notice($customer_notice) {
+        return $this->set_meta('_arsol_pfw_request_customer_notice', $customer_notice);
+    }
+
+    /**
+     * Get request ID (for internal reference)
+     * 
+     * @return int Request ID
+     */
+    public function get_request_id() {
+        return $this->request_id;
+    }
+
+    /**
+     * Set request ID
+     * 
+     * @param int $request_id Request ID
+     * @return bool Success status
+     */
+    public function set_request_id($request_id) {
+        $this->request_id = (int) $request_id;
+        return true;
+    }
+
+    /**
+     * Get parent project ID
+     * 
+     * @return int Parent project ID
+     */
+    public function get_parent_project_id() {
+        return $this->get_meta('_arsol_pfw_parent_project_id');
+    }
+
+    /**
+     * Set parent project ID
+     * 
+     * @param int $project_id Parent project ID
+     * @return bool Success status
+     */
+    public function set_parent_project_id($project_id) {
+        return $this->set_meta('_arsol_pfw_parent_project_id', (int) $project_id);
+    }
+
+    /**
+     * Save request
+     * 
+     * @return bool Success status
+     */
+    public function save() {
+        if (!$this->request_id) {
+            return false;
+        }
+
+        // Save any pending changes
+        if (!empty($this->changes)) {
+            foreach ($this->changes as $key => $value) {
+                $this->set_meta($key, $value);
+            }
+            $this->changes = array();
+        }
+
+        return true;
+    }
+
+    /**
+     * Read request data
+     * 
+     * @return bool Success status
+     */
+    public function read() {
+        if (!$this->request_id) {
+            return false;
+        }
+
+        // Load basic data
+        $this->data = array(
+            'id' => $this->request_id,
+            'title' => $this->get_title(),
+            'content' => $this->get_content(),
+            'stage' => $this->get_stage(),
+            'customer_id' => $this->get_customer_id(),
+            'created_via' => $this->get_created_via(),
+            'post_author_id' => $this->get_post_author_id(),
+        );
+
+        return true;
+    }
+
+    /**
+     * Delete request with enhanced cleanup
+     * 
+     * @return bool Success status
+     */
+    public function delete_enhanced() {
+        if (!$this->request_id) {
+            return false;
+        }
+
+        // Delete all associated meta
+        $meta_keys = array(
+            '_arsol_pfw_customer_id',
+            '_arsol_pfw_created_via',
+            '_arsol_pfw_requested_project_budget',
+            '_arsol_pfw_requested_project_start_date',
+            '_arsol_pfw_requested_project_due_date',
+            '_arsol_pfw_request_converted_to_proposal',
+            '_arsol_pfw_request_id',
+            '_arsol_pfw_parent_project_id',
+        );
+
+        foreach ($meta_keys as $meta_key) {
+            delete_post_meta($this->request_id, $meta_key);
+        }
+
+        return $this->delete(true);
+    }
+
+    /**
+     * Delete request meta
+     * 
+     * @param string $key Meta key
+     * @return bool Success status
+     */
+    public function delete_meta($key) {
+        if (!$this->request_id) {
+            return false;
+        }
+        return delete_post_meta($this->request_id, $key);
+    }
+
+    /**
+     * Get date created
+     * 
+     * @return string Date created
+     */
+    public function get_date_created() {
+        return $this->request ? $this->request->post_date : '';
+    }
+
+    /**
+     * Set date created
+     * 
+     * @param string $date_created Date created
+     * @return bool Success status
+     */
+    public function set_date_created($date_created) {
+        if (!$this->request_id) {
+            return false;
+        }
+        
+        $result = wp_update_post(array(
+            'ID' => $this->request_id,
+            'post_date' => $date_created
+        ));
+        
+        if (!is_wp_error($result)) {
+            $this->request = get_post($this->request_id);
+            return true;
+        }
+        
+        return false;
+    }
+
+    /**
+     * Get date modified
+     * 
+     * @return string Date modified
+     */
+    public function get_date_modified() {
+        return $this->request ? $this->request->post_modified : '';
+    }
+
+    /**
+     * Set date modified
+     * 
+     * @param string $date_modified Date modified
+     * @return bool Success status
+     */
+    public function set_date_modified($date_modified) {
+        if (!$this->request_id) {
+            return false;
+        }
+        
+        $result = wp_update_post(array(
+            'ID' => $this->request_id,
+            'post_modified' => $date_modified
+        ));
+        
+        if (!is_wp_error($result)) {
+            $this->request = get_post($this->request_id);
+            return true;
+        }
+        
+        return false;
+    }
+
+    /**
+     * Get request expiration date
+     * 
+     * @return string Expiration date
+     */
+    public function get_expiration_date() {
+        return $this->get_meta('_arsol_pfw_request_expiration_date');
+    }
+
+    /**
+     * Set request expiration date
+     * 
+     * @param string $expiration_date Expiration date
+     * @return bool Success status
+     */
+    public function set_expiration_date($expiration_date) {
+        return $this->set_meta('_arsol_pfw_request_expiration_date', sanitize_text_field($expiration_date));
+    }
+
+
+} 

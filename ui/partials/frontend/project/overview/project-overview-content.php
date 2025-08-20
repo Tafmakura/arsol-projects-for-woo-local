@@ -1,0 +1,35 @@
+<?php
+/**
+ * Project Overview Content
+ * 
+ * Main content area for individual project pages.
+ * Variables: $post_id, $post_type, $project_type
+ */
+
+if (!defined('ABSPATH')) exit;
+
+if (empty($post_id) || empty($post_type)) {
+    return;
+}
+
+?>
+
+<div class="arsol-pfw-project-overview-content">
+    <?php
+    // Include appropriate content based on project type
+    switch ($project_type) {
+        case 'active':
+            include ARSOL_PFW_PLUGIN_DIR . 'ui/components/frontend/endpoint-view-project.php';
+            break;
+        case 'proposal':
+            include ARSOL_PFW_PLUGIN_DIR . 'ui/components/frontend/endpoint-view-proposal.php';
+            break;
+        case 'request':
+            include ARSOL_PFW_PLUGIN_DIR . 'ui/components/frontend/endpoint-view-request.php';
+            break;
+        default:
+            include ARSOL_PFW_PLUGIN_DIR . 'ui/components/frontend/endpoint-view-project.php';
+            break;
+    }
+    ?>
+</div>

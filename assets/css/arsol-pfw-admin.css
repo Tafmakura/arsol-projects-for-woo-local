@@ -1,0 +1,1492 @@
+/**
+ * Arsol Projects for WooCommerce - Admin Styles
+ */
+
+/* === INLINE STYLES CONSOLIDATION === */
+
+/* Proposal Metabox Initial Hide */
+#arsol_budget_estimates_metabox,
+#arsol_proposal_quotation_metabox {
+    display: none;
+}
+
+/* Hide Budget and Quotation from Screen Options */
+#screen-options-wrap label[for="arsol_budget_estimates_metabox-hide"],
+#screen-options-wrap label[for="arsol_proposal_quotation_metabox-hide"] {
+    display: none !important;
+}
+
+/* Project Actions Layout */
+.major-actions {
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.major-actions .button {
+    margin: 0;
+}
+
+/* Request Admin Description Text */
+.request-conversion-description {
+    margin-bottom: 15px;
+}
+
+/* WooCommerce Duplicate Field Fix - Hide duplicate project field */
+p.form-field._wc_other\5c /arsol-pfw\5c /parent-project-id_field {
+    display: none !important;
+}
+
+/* Form Input Styling */
+.arsol-description-input {
+    width: 100%;
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Ensure product select has 100% width */
+.arsol-description-column .select2-container {
+    width: 100% !important;
+}
+
+.arsol-date-input[style*="display:none"],
+.arsol-date-input.hidden-start-date {
+    display: none !important;
+}
+
+/* Project Selector Styling */
+#arsol_project_selector {
+    width: 100% !important;
+    max-width: 25em;
+}
+
+/* Frontend Form Buttons */
+.form-project-create-project .submit-button {
+    background-color: #0073aa;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-project-create-project .submit-button:hover {
+    background-color: #005a87;
+}
+
+.form-project-create-project .submit-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.form-project-create-project .form-field {
+    margin-bottom: 15px;
+}
+
+.form-project-create-project .form-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-project-create-project .form-field input[type="text"],
+.form-project-create-project .form-field input[type="email"],
+.form-project-create-project .form-field textarea,
+.form-project-create-project .form-field select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-project-create-project .form-field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-project-create-project .form-field input[type="file"] {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.form-project-create-project .form-field .field-description {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Error styling */
+.form-project-create-project .form-field.error input,
+.form-project-create-project .form-field.error textarea,
+.form-project-create-project .form-field.error select {
+    border-color: #dc3232;
+}
+
+.form-project-create-project .form-field .error-message {
+    color: #dc3232;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Admin Component Styles */
+
+/* Checkout Field Styles */
+#arsol_project_readonly {
+    background-color: #f9f9f9;
+    color: #666;
+}
+
+/* Settings Page Styles */
+.arsol-settings-wide-field {
+    width: 50%;
+}
+
+/* Demo Shortcode Styles */
+.arsol-template-override-demo {
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f9f9f9;
+}
+
+.arsol-template-override-demo h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.arsol-template-override-demo p {
+    margin-bottom: 0;
+    color: #666;
+}
+
+.arsol-template-override-demo .demo-info {
+    font-size: 11px;
+    color: #999;
+    margin: 10px 0 0 0;
+}
+
+/* === END INLINE STYLES CONSOLIDATION === */
+
+/* Simple disabled field styling */
+.arsol-disabled-select {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background-color: #f9f9f9;
+}
+
+.arsol-pfw-budget-display label {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.arsol-pfw-budget-amount {
+    font-weight: 600;
+}
+
+.arsol-pfw-meta-label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.arsol-pfw-full-width {
+    width: 100%;
+}
+
+.arsol-pfw-billing-cycle-inputs {
+    display: flex;
+    justify-content: space-between;
+}
+
+.arsol-pfw-billing-cycle-select {
+    width: 48%;
+}
+
+.arsol-pfw-hidden {
+    display: none;
+}
+
+/* Project field styling */
+.column-project {
+    width: 15%;
+}
+
+.project_double_data_column {
+    flex: 2;
+    min-width: 500px;
+    margin-bottom: 0;
+}
+
+/* Project details table styling */
+.projects-row th {
+    text-align: left;
+    padding: 8px;
+}
+
+.projects-row td {
+    padding: 8px;
+}
+
+.projects-row .woocommerce-button.button.view {
+    margin: 0;
+}
+
+/* Project Stage Styles */
+.column-project_stage {
+    width: 100px;
+}
+
+.column-project_stage .stage {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.column-project_stage .stage-not-started {
+    background-color: #f0f0f1;
+    color: #50575e;
+}
+
+.column-project_stage .stage-in-progress {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.column-project_stage .stage-on-hold {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.column-project_stage .stage-completed {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.column-project_stage .stage-cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Updated project stage colors for new workflow */
+.column-project_stage .stage-request {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.column-project_stage .stage-proposal {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.column-project_stage .stage-active {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.column-project_stage .stage-archive {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+/* Conditional Fields - WordPress Admin Settings */
+/* The conditional field row is hidden by default */
+.arsol-conditional-field-row {
+    display: none !important;
+}
+
+/* When shown by JavaScript, display the row */
+.arsol-conditional-field-row.show-conditional-field {
+    display: table-row !important;
+}
+
+/* User Permission Overrides */
+.arsol-user-permission-select.arsol-permission-overridden {
+    opacity: 0.6;
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.arsol-user-permission-select.arsol-permission-overridden:hover {
+    background-color: #f5f5f5;
+}
+
+/* Settings page styling */
+.arsol-conditional-field select {
+    min-width: 200px;
+}
+
+.arsol-conditional-field .description {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+}
+
+
+/* Multi-select styling for settings pages */
+.arsol-pfw-multiselect2 {
+    max-width: 500px;
+    width: 100%;
+}
+
+.arsol-pfw-multiselect2 + .select2-container .select2-selection--multiple {
+    min-height: 60px;
+}
+
+.arsol-money-input {
+    text-align: right;
+}
+
+/* === ARSOL PROPOSAL ADMIN CSS === */
+/* Combined styles for Budget and Quotation sections */
+
+/* === CONSOLIDATED PROPOSAL/QUOTATION CSS SYSTEM === */
+
+/* === BASE CONTAINER STYLING === */
+.line-items-container {
+    margin-bottom: 20px;
+}
+
+.arsol-proposal-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* === CONSOLIDATED TOTALS SYSTEM === */
+.arsol-totals-container,
+.section-footer,
+.line-items-totals {
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.arsol-totals-left,
+.section-footer-left {
+    flex: 0 0 auto;
+}
+
+.arsol-totals-right,
+.section-footer-right {
+    flex: 0 0 auto;
+    text-align: right;
+}
+
+.arsol-totals-table,
+.section-totals table,
+.totals-table {
+    margin: 0;
+    width: auto;
+    border-collapse: collapse;
+}
+
+.arsol-total-row td,
+.section-totals table td,
+.totals-table .total-amount {
+    padding: 5px 10px;
+    vertical-align: middle;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.arsol-total-label,
+.section-totals table td:first-child {
+    font-weight: bold;
+    padding-right: 15px;
+    text-align: right;
+    font-size: 14px;
+}
+
+.arsol-total-amount,
+.section-totals .total-amount {
+    text-align: right;
+}
+
+/* === CONSOLIDATED COLUMN SYSTEM === */
+.arsol-description-column {
+    width: auto !important;
+    min-width: 200px !important;
+}
+
+.arsol-amount-column {
+    width: 120px !important;
+}
+
+.arsol-amount-column th,
+.arsol-amount-column {
+    text-align: right;
+}
+
+.arsol-subtotal-column {
+    width: 120px !important;
+    text-align: right !important;
+}
+
+.arsol-subtotal-column th {
+    text-align: right;
+    vertical-align: middle;
+}
+
+.arsol-date-column {
+    width: 130px !important;
+}
+
+.arsol-billing-cycle-column {
+    width: 180px !important;
+    white-space: nowrap;
+}
+
+.arsol-quantity-column {
+    width: 80px !important;
+}
+
+.arsol-price-column,
+.arsol-sale-price-column {
+    width: 100px !important;
+}
+
+.arsol-shipping-class-column {
+    width: 150px !important;
+}
+
+.arsol-taxable-column {
+    width: 120px !important;
+}
+
+.arsol-actions-column {
+    width: 50px !important;
+    text-align: center;
+}
+
+/* === CONSOLIDATED INPUT SYSTEM === */
+.arsol-amount-input,
+.arsol-price-input,
+.arsol-sale-price-input,
+.arsol-quantity-input {
+    width: 100%;
+    text-align: right;
+}
+
+.arsol-date-input {
+    width: 100%;
+    max-width: 125px;
+}
+
+.arsol-billing-select {
+    display: inline-block;
+    width: 100px;
+    margin-right: 5px;
+    vertical-align: top;
+}
+
+.arsol-billing-select:last-child {
+    margin-right: 0;
+}
+
+.arsol-select-full {
+    width: 100%;
+}
+
+/* === LAYOUT HELPERS === */
+.arsol-flex-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.arsol-flex-fixed {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.arsol-flex-stretch {
+    flex: 1;
+}
+
+.arsol-not-applicable {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+}
+
+/* === SECONDARY CLASSES === */
+.arsol-budget-description {
+    font-weight: 600;
+}
+
+.arsol-billing-period {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.arsol-line-item {
+    vertical-align: middle;
+    padding: 12px 8px;
+}
+
+.arsol-budget-item strong {
+    font-weight: 600;
+}
+
+.arsol-hidden-inputs {
+    display: none;
+}
+
+/* === STATE CLASSES === */
+.arsol-loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.arsol-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: arsol-spin 1s linear infinite;
+}
+
+/* === SHARED UI ELEMENTS === */
+.remove-line-item {
+    width: 30px !important;
+    height: 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: bold !important;
+    font-size: 16px !important;
+}
+
+.add-line-item {
+    margin-top: 10px;
+}
+
+.grand-total-amount {
+    font-size: 1.2em;
+    font-weight: bold;
+    min-width: 150px;
+    display: inline-block;
+    text-align: right;
+}
+
+.section-footer .add-line-item {
+    margin: 0;
+}
+
+.add-line-item:hover {
+    background-color: #0073aa;
+    color: white;
+}
+
+/* Disabled button styling */
+.add-line-item:disabled {
+    background-color: #ccc !important;
+    color: #666 !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+}
+
+.arsol-confirm-conversion:disabled,
+#publish:disabled {
+    background-color: #ccc !important;
+    color: #666 !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+}
+
+.add-line-item:disabled:hover {
+    background-color: #ccc !important;
+    color: #666 !important;
+}
+
+.section-totals table {
+    width: 100%;
+}
+
+/* Budget total displays - ensure right alignment */
+#budget-line-items .budget-total-display,
+#budget-line-items .recurring-budget-total-display {
+    display: inline-block;
+    text-align: right;
+}
+
+/* Recurring budget specific - for JavaScript targeting */
+.recurring-budget-row .start-date-input,
+.recurring-budget-row .arsol-date-input {
+    transition: opacity 0.3s ease;
+}
+
+.recurring-budget-row .start-date-input:not([value]):not([placeholder]),
+.recurring-budget-row .arsol-date-input:not([value]):not([placeholder]) {
+    opacity: 0.5;
+}
+
+/* Legacy details column styling - keeping for backward compatibility */
+.details-column {
+    width: auto !important;
+    min-width: 150px;
+}
+
+.details-column input {
+    width: 100%;
+    min-width: 150px;
+}
+
+.widefat th.details-column,
+.widefat td.details-column {
+    width: auto;
+    min-width: 150px;
+}
+
+.widefat th.budget-description-column,
+.widefat td.budget-description-column {
+    min-width: 150px;
+}
+
+/* === RESPONSIVE SYSTEM === */
+@media screen and (max-width: 1200px) {
+    .arsol-billing-cycle-column {
+        width: 160px !important;
+    }
+    
+    .arsol-billing-select {
+        width: 75px;
+    }
+    
+    .arsol-amount-column,
+    .arsol-subtotal-column {
+        width: 100px !important;
+    }
+    
+    .arsol-shipping-class-column {
+        width: 130px;
+    }
+    
+    .arsol-taxable-column {
+        width: 100px;
+    }
+    
+    #arsol_proposal_quotation_metabox #product-line-items th:nth-child(4),
+    #arsol_proposal_quotation_metabox #product-line-items td:nth-child(4),
+    #arsol_proposal_quotation_metabox #product-line-items th:nth-child(5),
+    #arsol_proposal_quotation_metabox #product-line-items td:nth-child(5) {
+        width: 90px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .arsol-totals-container,
+    .section-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .arsol-totals-right,
+    .section-footer-right {
+        text-align: center;
+    }
+    
+    .arsol-flex-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .arsol-flex-fixed {
+        white-space: normal;
+    }
+    
+    #budget-line-items .description-details-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    #budget-line-items .description-details-container .budget-description {
+        white-space: normal;
+    }
+    
+    .arsol-description-column {
+        min-width: 150px;
+    }
+    
+    .arsol-amount-column,
+    .arsol-subtotal-column {
+        width: 80px !important;
+    }
+    
+    .arsol-date-column {
+        width: 100px !important;
+    }
+    
+    .arsol-billing-cycle-column {
+        width: 140px !important;
+        white-space: normal;
+    }
+    
+    .arsol-billing-select {
+        width: 65px;
+        margin-bottom: 2px;
+    }
+    
+    .arsol-shipping-class-column,
+    .arsol-taxable-column {
+        width: 80px;
+    }
+    
+    .arsol-actions-column {
+        width: 40px;
+    }
+}
+
+/* === PRODUCT SECTION SPECIFIC === */
+#arsol_proposal_quotation_metabox #product-line-items th:nth-child(3),
+#arsol_proposal_quotation_metabox #product-line-items td:nth-child(3) {
+    width: 80px; /* Quantity */
+}
+
+#arsol_proposal_quotation_metabox #product-line-items th:nth-child(4),
+#arsol_proposal_quotation_metabox #product-line-items td:nth-child(4),
+#arsol_proposal_quotation_metabox #product-line-items th:nth-child(5),
+#arsol_proposal_quotation_metabox #product-line-items td:nth-child(5) {
+    width: 100px; /* Price columns */
+}
+
+/* === CLEARFIX AND ANIMATIONS === */
+.line-items-totals::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+@keyframes arsol-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* WordPress admin button styling consistency - removed duplicate hover style since it's handled by general .add-line-item:hover */
+
+/* === BUDGET SECTION COMPATIBILITY === */
+#budget-line-items .description-details-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#budget-line-items .description-details-container .budget-description {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+#budget-line-items .description-details-container .details-input {
+    flex: 1;
+    width: 100% !important;
+    min-width: 150px !important;
+}
+
+#budget-line-items .budget-total-display,
+#budget-line-items .recurring-budget-total-display {
+    display: inline-block;
+    text-align: right;
+}
+
+#budget-line-items .billing-period-display {
+    font-size: 0.9em;
+    color: #666;
+}
+
+#budget-line-items .budget-item td {
+    vertical-align: middle;
+    padding: 12px 8px;
+}
+
+#budget-line-items .budget-item strong {
+    font-weight: 600;
+}
+
+#budget-line-items .not-applicable {
+    font-style: italic;
+    color: #666;
+}
+
+/* === CUSTOMER REQUEST DETAILS METABOX === */
+.arsol-customer-request-details {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.arsol-request-title {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.arsol-request-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.arsol-request-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.arsol-request-detail-item:last-child {
+    border-bottom: none;
+}
+
+.arsol-request-detail-label {
+    font-weight: 600;
+    color: #333;
+    flex: 0 0 auto;
+    margin-right: 10px;
+}
+
+.arsol-request-detail-value {
+    color: #666;
+    text-align: right;
+    flex: 1;
+}
+
+.arsol-request-description {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.arsol-request-description h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.arsol-request-description-content {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 4px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.arsol-request-attachments {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.arsol-request-attachments h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.arsol-request-attachments-list {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.arsol-attachment-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.arsol-attachment-item:last-child {
+    border-bottom: none !important;
+}
+
+.arsol-attachment-icon {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.arsol-attachment-info {
+    flex: 1;
+}
+
+.arsol-attachment-link {
+    text-decoration: none;
+    color: #0073aa;
+    font-weight: 500;
+}
+
+.arsol-attachment-link:hover {
+    color: #005177;
+    text-decoration: underline;
+}
+
+.arsol-attachment-size {
+    display: block;
+    color: #666;
+    margin-top: 2px;
+    font-size: 12px;
+}
+
+/* === RESPONSIVE DESIGN FOR REQUEST DETAILS === */
+@media screen and (max-width: 768px) {
+    .arsol-request-details-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .arsol-request-detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .arsol-request-detail-value {
+        text-align: left;
+    }
+    
+    .arsol-customer-request-details {
+        padding: 12px;
+    }
+}
+
+/* === CUSTOMER REQUEST DETAILS AFTER TITLE POSITIONING === */
+
+/* Ensure the postbox after title has proper spacing */
+#arsol-pfw-project-project-data.postbox,
+#arsol-pfw-project-project-data .panel-wrap {
+    margin-bottom: 20px;
+}
+
+#arsol-pfw-project-project-data .panel woocommerce {
+    padding: 20px;
+}
+
+#arsol-pfw-project-project-data h2 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+#arsol-pfw-project-project-data .arsol-pfw-project-data-column-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+
+
+#arsol-pfw-project-project-data .arsol-pfw-project-data-column .form-field {
+    margin-bottom: 10px;
+}
+
+
+
+
+#arsol-pfw-project-project-data .arsol-pfw-project-data-column .form-field .description {
+    font-size: 12px;
+    color: #666;
+    margin-top: 3px;
+    font-style: italic;
+}
+
+/* Grid layout for has-col-2 class */
+#arsol-pfw-project-project-data .arsol-header-grid.has-col-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+#arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .column_1 {
+    grid-column: 1;
+}
+
+#arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .column_2 {
+    grid-column: 2;
+}
+
+#arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .column_3 {
+    grid-column: 3;
+}
+
+/* Grid layout for default (no col-2) */
+#arsol-pfw-project-project-data .arsol-header-grid:not(.has-col-2) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#arsol-pfw-project-project-data .arsol-header-grid:not(.has-col-2) .column_1 {
+    grid-column: 1;
+}
+
+#arsol-pfw-project-project-data .arsol-header-grid:not(.has-col-2) .column_3 {
+    grid-column: 2;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    #arsol-pfw-project-project-data .arsol-header-grid.has-col-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    #arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .column_1 {
+        grid-column: 1;
+    }
+    
+    #arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .column_2 {
+        grid-column: 2;
+    }
+    
+    #arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .column_3 {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    #arsol-pfw-project-project-data .arsol-header-grid,
+    #arsol-pfw-project-project-data .arsol-header-grid.has-col-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    #arsol-pfw-project-project-data .arsol-header-grid .arsol-pfw-project-data-column,
+    #arsol-pfw-project-project-data .arsol-header-grid.has-col-2 .arsol-pfw-project-data-column {
+        grid-column: 1;
+    }
+}
+
+/* === PROPOSAL HEADER CONTAINER STYLES === */
+.arsol-proposal-header-container {
+    margin: 20px 0 !important;
+}
+
+.arsol-proposal-header-container .postbox {
+    margin: 0 0 20px 0 !important;
+    width: 100% !important;
+}
+
+.arsol-proposal-header-container .postbox:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* === WOOCOMMERCE-INSPIRED FORM FIELD LAYOUT === */
+.form-field-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+.form-field-half {
+    flex: 1;
+    margin-bottom: 15px !important;
+}
+
+.form-field-wide {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    max-width: none;
+}
+
+/* Responsive adjustments for form fields */
+@media screen and (max-width: 768px) {
+    .form-field-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .form-field-half {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* === REQUEST DETAIL VALUES === */
+.arsol-request-detail-value {
+    color: #666;
+    font-weight: normal;
+}
+
+.arsol-request-details-content .form-field {
+    margin-bottom: 12px;
+}
+
+.arsol-request-details-content .form-field label {
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.arsol-original-request-details .form-field {
+    margin-bottom: 12px;
+}
+
+.arsol-original-request-details .form-field label {
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+/* === HEADER GRID LAYOUT SYSTEM === */
+.arsol-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+.arsol-header-grid.has-col-2 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Make labels in header container display as block */
+.arsol-pfw-project-data-column-container label {
+    font-weight: 600;
+}
+
+.arsol-full-width {
+    grid-column: 1 / -1;
+}
+
+.arsol-pfw-project .form-field-row p {
+    margin-bottom: 0;
+}
+
+/* === ADMIN FILTER STYLING === */
+/* Fix filter dropdown display and spacing with high specificity */
+body.wp-admin .tablenav.top .actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+body.wp-admin .tablenav.top .actions select {
+    min-width: 140px !important;
+    margin-right: 0 !important;
+}
+
+/* Status filter dropdown styling with high specificity */
+body.wp-admin .stage-filter-dropdown,
+body.wp-admin select[name*="status"] {
+    min-width: 140px !important;
+    max-width: 200px !important;
+    margin-right: 8px !important;
+}
+
+/* Customer filter styling with high specificity */
+body.wp-admin .wc-customer-search,
+body.wp-admin select[name="customer"] {
+    min-width: 200px !important;
+    max-width: 300px !important;
+    margin-right: 8px !important;
+}
+
+/* Enhanced select container fixes with high specificity */
+body.wp-admin .tablenav .select2-container,
+body.wp-admin .tablenav .selectWoo-container {
+    min-width: 200px !important;
+    display: inline-block !important;
+}
+
+body.wp-admin .tablenav .select2-container .select2-selection--single,
+body.wp-admin .tablenav .selectWoo-container .select2-selection--single {
+    height: 32px !important;
+    line-height: 30px !important;
+}
+
+body.wp-admin .tablenav .select2-container .select2-selection__rendered,
+body.wp-admin .tablenav .selectWoo-container .select2-selection__rendered {
+    line-height: 30px !important;
+    padding-left: 8px !important;
+}
+
+body.wp-admin .tablenav .select2-container .select2-selection__arrow,
+body.wp-admin .tablenav .selectWoo-container .select2-selection__arrow {
+    height: 30px !important;
+}
+
+/* Project lead filter wrapper with high specificity */
+body.wp-admin .arsol-user-select2-wrapper {
+    display: inline-block !important;
+    min-width: 180px !important;
+    margin-right: 8px !important;
+}
+
+body.wp-admin .arsol-user-select2 {
+    min-width: 180px !important;
+}
+
+/* Filter button styling with high specificity */
+body.wp-admin .tablenav .actions input[type="submit"] {
+    margin-left: 8px !important;
+    vertical-align: top !important;
+}
+
+/* Prevent WordPress/WooCommerce from breaking our layout */
+body.wp-admin .tablenav .actions > * {
+    vertical-align: top !important;
+    margin-bottom: 0 !important;
+}
+
+/* Fix for Select2 dropdown positioning */
+body.wp-admin .select2-container--default.select2-container--open {
+    z-index: 999999 !important;
+}
+
+body.wp-admin .select2-dropdown {
+    z-index: 999999 !important;
+}
+
+/* Responsive filter layout with high specificity */
+@media screen and (max-width: 1200px) {
+    body.wp-admin .tablenav.top .actions {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+    
+    body.wp-admin .tablenav.top .actions select,
+    body.wp-admin .tablenav .select2-container,
+    body.wp-admin .tablenav .selectWoo-container,
+    body.wp-admin .arsol-user-select2-wrapper {
+        min-width: 120px !important;
+        margin-bottom: 4px !important;
+    }
+    
+    body.wp-admin .wc-customer-search {
+        min-width: 160px !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body.wp-admin .tablenav.top .actions {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+    
+    body.wp-admin .tablenav.top .actions select,
+    body.wp-admin .tablenav .select2-container,
+    body.wp-admin .tablenav .selectWoo-container,
+    body.wp-admin .arsol-user-select2-wrapper,
+    body.wp-admin .wc-customer-search {
+    width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        margin-right: 0 !important;
+        margin-bottom: 8px !important;
+    }
+    
+    body.wp-admin .tablenav .actions input[type="submit"] {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Force stable layout after Select2 initialization */
+body.wp-admin .tablenav .actions .select2-container.enhanced,
+body.wp-admin .tablenav .actions .selectWoo-container.enhanced {
+    display: inline-block !important;
+    vertical-align: top !important;
+}
+
+/* Prevent layout shifting during Select2 initialization */
+body.wp-admin .tablenav .actions .select2-container:not(.select2-container--open) {
+    transition: none !important;
+}
+
+/* Removed problematic FOUC prevention that was hiding select fields on page load */
+
+/* Fix for proposals page specific issues */
+body.post-type-arsol-pfw-proposal .tablenav .actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+body.post-type-arsol-pfw-proposal .tablenav .actions select,
+body.post-type-arsol-pfw-proposal .tablenav .actions .select2-container {
+    margin-right: 8px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Ensure proper rendering on proposals page */
+body.post-type-arsol-pfw-proposal .tablenav .select2-container {
+    min-width: 200px !important;
+    display: inline-block !important;
+}
+
+body.post-type-arsol-pfw-proposal .stage-filter-dropdown {
+    min-width: 140px !important;
+}
+
+/* === END ADMIN FILTER STYLING === */
+
+/* === SMART CONDITIONAL VISIBILITY SYSTEM === */
+/* Prevent FOUC - hide show-if elements initially, jQuery handles the rest */
+
+/* Default: Hide all show-if elements initially to prevent flash */
+[class*="arsol-pfw-show-if-"] {
+    display: none;
+}
+
+/* Note: hide-if elements have no CSS rule - they're visible by default, jQuery hides them when needed */
+
+/* === SPECIFIC FEEDBACK SECTIONS === */
+/* Customer feedback sections now use smart conditional visibility system exclusively */
+/* Removed hardcoded display: none !important; rules - CSS classes handle visibility */
+
+/* Request Feedback Editor Styling */
+.arsol-request-feedback-editor {
+    margin-top: 10px;
+}
+
+.arsol-request-feedback-editor .wp-editor-container {
+    border: 1px solid #ddd;
+}
+
+/* Proposal Summary Styling */
+.arsol-proposal-summary h4 {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Summary rows using p and label structure with border-top */
+#budget-summary-template p.summary-row,
+#quotation-summary-template p.summary-row,
+.form-field .summary-row,
+.form-field-wide .summary-row {
+    padding: 8px 0;
+    border-top: 1px solid #eee;
+    display: block;
+}
+
+/* Consistent fade transitions for both budget and quotation summaries */
+#budget-summary-template,
+#quotation-summary-template {
+    transition: opacity 0.3s ease;
+}
+
+#budget-summary-template p.summary-row,
+#quotation-summary-template p.summary-row {
+    transition: opacity 0.2s ease;
+}
+
+#budget-summary-template p.summary-row span,
+#quotation-summary-template p.summary-row span {
+    margin-bottom: 2px;
+}
+
+#budget-summary-template em,
+#quotation-summary-template em {
+    font-style: italic;
+    color: #666;
+}
+
+/* Empty state styling */
+.summary-empty-state {
+    text-align: center;
+    padding: 20px 15px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Stages select field styling */
+.arsol-stages-select2 {
+    max-width: 600px;
+}
+
+/* Stage management button container */
+.arsol-stage-field-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.arsol-stage-field-container .arsol-stages-select2 {
+    flex: 1;
+}
+
+.arsol-stage-manage-btn {
+    flex-shrink: 0;
+}
+
+/* Recurring fees date input styling */
+.arsol-recurring-date-input {
+    margin-top: 8px;
+    width: 100%;
+    display: block;
+}
+
+/* Ensure billing cycle column has enough space for both billing period and date input */
+.arsol-billing-cycle-column {
+    min-width: 200px;
+    width: 200px;
+}
+
+/* Product select styling */
+.arsol-product-select {
+    width: 100%;
+    min-width: 200px;
+}
+
+/* Product details textarea styling */
+.arsol-product-details {
+    margin-top: 8px;
+    width: 100%;
+    resize: vertical;
+    min-height: 40px;
+    font-size: 12px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 6px 8px;
+}
+
+.arsol-product-details:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+    outline: none;
+}
+
+/* Ensure product column has enough space for both product select and details */
+.arsol-product-column {
+    min-width: 250px;
+    width: 250px;
+}
+

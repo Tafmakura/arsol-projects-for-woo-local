@@ -1,0 +1,222 @@
+<?php
+
+namespace Arsol_Projects_For_Woo\Data_Stores;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class Project_Data_Store {
+    
+    // Simple meta keys mapping
+    protected $meta_keys = array(
+        'budget'      => '_arsol_pfw_project_budget_line_items',
+        'due_date'    => '_arsol_pfw_project_due_date',
+        'customer_id' => '_arsol_pfw_project_customer_id',
+        'start_date'  => '_arsol_pfw_project_start_date',
+        'project_manager' => '_arsol_pfw_project_manager',
+        'customer_notice' => '_arsol_pfw_project_customer_notice',
+        'created_via' => '_arsol_pfw_project_created_via',
+    );
+    
+    // Complex data structure meta keys (array-based)
+    protected $complex_meta_keys = array(
+        'proposal_data' => '_arsol_pfw_project_proposal',
+        'request_data' => '_arsol_pfw_proposal_request',
+        'proposal_budget_data' => '_arsol_pfw_proposed_project_budget',
+        'proposal_quotation_data' => '_arsol_pfw_proposed_project_quotation',
+        'woocommerce_data' => '_arsol_pfw_project_woocommerce_data',
+        'workflow_data' => '_arsol_pfw_project_workflow_data',
+    );
+    
+    /**
+     * Create new project
+     *
+     * @param object $project Project object
+     * @return int|WP_Error Post ID or error
+     */
+    public function create($project) {
+        $user_id = get_current_user_id();
+        $customer_id = $project->get_customer_id();
+        
+        $post_data = array(
+            'post_type'    => 'arsol-pfw-project',
+            'post_title'   => $project->get_title(),
+            'post_content' => $project->get_description(),
+            'post_status'  => 'publish',
+            'post_author'  => $user_id, // Creator (post_author)
+        );
+        
+        $post_id = wp_insert_post($post_data);
+        
+        if (is_wp_error($post_id)) {
+            return $post_id;
+        }
+        
+        // Set customer ID
+        $project->set_customer_id($customer_id);
+        
+        // Save meta
+        $this->save_meta($project);
+        
+        // Set initial stage
+        $stage = $project->get_stage() ?: 'not-started';
+        $project = new \Arsol_Projects_For_Woo\Custom_Post_Types\Project($post_id);
+        $project->set_stage($stage);
+        
+        do_action('arsol_pfw_project_created', $post_id, $project);
+        
+        return $post_id;
+    }
+    
+    /**
+     * Read project data
+     *
+     * @param object $project Project object
+     * @return bool
+     */
+    public function read($project) {
+        $post = get_post($project->get_id());
+        
+        if (!$post || 'arsol-pfw-project' !== $post->post_type) {
+            return false;
+        }
+        
+        // Set basic properties
+        $project->set_title($post->post_title);
+        $project->set_description($post->post_content);
+        // Set dates
+        $project->set_date_created($post->post_date);
+        $project->set_date_modified($post->post_modified);
+        
+        // Load customer_id and created_via using entity methods
+        $customer_id = $project->get_customer_id();
+        $created_via = $project->get_created_via();
+        
+        if ($customer_id) {
+            $project->set_customer_id($customer_id);
+        }
+        if ($created_via) {
+            $project->set_created_via($created_via);
+        }
+        
+        return true;
+    }
+    
+    /**
+     * Update project
+     *
+     * @param object $project Project object
+     * @return bool|WP_Error
+     */
+    public function update($project) {
+        // Update post if needed
+        $post_updates = array();
+        
+        // Check if title or description need updating
+        $current_title = $project->get_title();
+        $current_description = $project->get_description();
+        
+        if ($current_title && $current_title !== get_the_title($project->get_id())) {
+            $post_updates['post_title'] = $current_title;
+        }
+        
+        if ($current_description && $current_description !== get_post_field('post_content', $project->get_id())) {
+            $post_updates['post_content'] = $current_description;
+        }
+        
+        if (!empty($post_updates)) {
+            $post_updates['ID'] = $project->get_id();
+            $result = wp_update_post($post_updates);
+            
+            if (is_wp_error($result)) {
+                return $result;
+            }
+        }
+        
+        // Update meta
+        $this->save_meta($project);
+        
+        do_action('arsol_pfw_project_updated', $project->get_id(), $project);
+        
+        return true;
+    }
+    
+    /**
+     * Delete project
+     *
+     * @param object $project Project object
+     * @return bool
+     */
+    public function delete($project) {
+        $post_id = $project->get_id();
+        
+        do_action('arsol_pfw_project_before_delete', $post_id, $project);
+        
+        $result = wp_delete_post($post_id, true);
+        
+        if ($result) {
+            do_action('arsol_pfw_project_deleted', $post_id);
+        }
+        
+        return (bool) $result;
+    }
+    
+    /**
+     * Save meta data
+     *
+     * @param object $project Project object
+     */
+    protected function save_meta($project) {
+        // Save budget
+        $budget = $project->get_budget();
+        if ($budget !== null) {
+            $project->set_meta('_arsol_pfw_project_budget_line_items', $budget);
+        }
+        
+        // Save start date
+        $start_date = $project->get_start_date();
+        if ($start_date !== null) {
+            $project->set_meta('_arsol_pfw_project_start_date', $start_date);
+        }
+        
+        // Save due date
+        $due_date = $project->get_due_date();
+        if ($due_date !== null) {
+            $project->set_meta('_arsol_pfw_project_due_date', $due_date);
+        }
+        
+        // Save customer notice
+        $customer_notice = $project->get_customer_notice();
+        if ($customer_notice !== null) {
+            $project->set_meta('_arsol_pfw_project_customer_notice', $customer_notice);
+        }
+    }
+    
+    /**
+     * Get simple meta keys mapping
+     *
+     * @return array
+     */
+    public function get_meta_keys() {
+        return $this->meta_keys;
+    }
+    
+    /**
+     * Get complex meta keys mapping
+     *
+     * @return array
+     */
+    public function get_complex_meta_keys() {
+        return $this->complex_meta_keys;
+    }
+    
+    /**
+     * Get all meta keys mapping
+     *
+     * @return array
+     */
+    public function get_all_meta_keys() {
+        return array_merge($this->meta_keys, $this->complex_meta_keys);
+    }
+} 
